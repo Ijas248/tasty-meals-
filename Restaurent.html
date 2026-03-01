@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TASTY Meals</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --warm-white: #FFFDF9;
+    --orange: #E8531A;
+    --orange-light: #FF6B35;
+    --brown: #2C1810;
+    --brown-mid: #5C3317;
+    --gold: #C9933A;
+    --shadow: rgba(44,24,16,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,253,249,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,150,80,0.15);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--brown);
+  }
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--brown-mid);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: white !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--orange-light) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 4rem 4rem;
+    gap: 4rem;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,83,26,0.08) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+  }
+
+  .hero-text { position: relative; z-index: 2; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(232,83,26,0.1);
+    color: var(--orange);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--brown-mid);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,83,26,0.3); }
+
+  .btn-ghost {
+    color: var(--brown);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: gap 0.2s;
+  }
+  .btn-ghost:hover { gap: 0.8rem; color: var(--orange); }
+
+  .hero-visual {
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-img-wrap {
+    width: 420px; height: 420px;
+    border-radius: 50% 40% 50% 40%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #E8531A, #C9933A);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10rem;
+    box-shadow: 0 30px 80px rgba(232,83,26,0.25);
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 40px; left: 0;
+    background: white;
+    padding: 1rem 1.4rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px var(--shadow);
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-badge .stars { color: #F59E0B; font-size: 0.85rem; }
+  .hero-badge strong { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  .hero-badge small { display: block; font-size: 0.75rem; color: #999; }
+
+  /* STATS */
+  .stats {
+    background: var(--brown);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 2rem;
+  }
+  .stat-item { text-align: center; color: white; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.85rem; opacity: 0.7; margin-top: 0.3rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* MENU */
+  .menu-section {
+    padding: 6rem 4rem;
+    background: var(--warm-white);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .menu-tabs {
+    display: flex; justify-content: center; gap: 0.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    border: 1.5px solid rgba(92,51,23,0.2);
+    background: transparent;
+    color: var(--brown-mid);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab.active, .tab:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .menu-card {
+    background: var(--cream);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px var(--shadow); }
+
+  .menu-card-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4.5rem;
+    background: linear-gradient(135deg, rgba(232,83,26,0.08), rgba(201,147,58,0.12));
+  }
+
+  .menu-card-body { padding: 1.2rem 1.4rem 1.5rem; }
+
+  .menu-card-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .menu-card-desc {
+    font-size: 0.95rem;
+    color: #777;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  .menu-card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .menu-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  .add-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .add-btn:hover { background: var(--orange-light); transform: scale(1.1); }
+
+  /* ABOUT */
+  .about {
+    padding: 6rem 4rem;
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    display: flex; justify-content: center;
+  }
+
+  .about-img {
+    width: 360px; height: 420px;
+    background: linear-gradient(160deg, var(--orange), var(--gold));
+    border-radius: 180px 180px 120px 120px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem;
+    box-shadow: 0 30px 60px rgba(232,83,26,0.2);
+  }
+
+  .about-chip {
+    position: absolute;
+    top: 30px; right: 0;
+    background: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px var(--shadow);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .about-chip span { color: var(--orange); font-weight: 700; }
+
+  .about-text {}
+  .about-text p {
+    font-size: 1rem;
+    color: var(--brown-mid);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .feature-list {
+    list-style: none;
+    margin-top: 1.5rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .feature-list li {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .feature-list li::before {
+    content: '✦';
+    color: var(--orange);
+    font-size: 0.7rem;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 6rem 4rem;
+    background: var(--brown);
+    color: white;
+  }
+
+  .testimonials .section-title { color: white; }
+  .testimonials .section-tag { color: var(--gold); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+  .testimonial-card:hover { background: rgba(255,255,255,0.1); }
+
+  .t-stars { color: #F59E0B; margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .t-text { font-size: 0.95rem; line-height: 1.7; opacity: 0.85; margin-bottom: 1.5rem; font-style: italic; }
+  .t-author { display: flex; align-items: center; gap: 0.8rem; }
+  .t-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .t-name { font-weight: 600; font-size: 0.9rem; }
+  .t-role { font-size: 0.75rem; opacity: 0.5; }
+
+  /* CONTACT / RESERVATION */
+  .reservation {
+    padding: 6rem 4rem;
+    background: var(--warm-white);
+  }
+
+  /* THE BIG BOX */
+  .res-box {
+    border-radius: 28px;
+    overflow: hidden;
+    border: 2px solid var(--orange);
+    box-shadow: 0 20px 60px rgba(232,83,26,0.15), 0 4px 20px rgba(44,24,16,0.1);
+  }
+
+  .res-promo-bar {
+    background: var(--orange);
+    color: white;
+    text-align: center;
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .res-promo-bar strong { font-weight: 700; }
+
+  .res-box-inner {
+    display: grid;
+    grid-template-columns: 1fr 2px 1.4fr;
+  }
+
+  .res-divider { background: rgba(92,51,23,0.12); }
+
+  /* LEFT PANEL */
+  .res-box-left {
+    padding: 3rem;
+    background: var(--brown);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .res-box-icon {
+    font-size: 3.5rem;
+    animation: float 3s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  .res-box-left h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.15;
+    color: white;
+  }
+  .res-box-left h3 span { color: var(--gold); font-style: italic; }
+
+  .res-box-left > p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .res-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .res-info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+  }
+
+  .res-info-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    background: rgba(232,83,26,0.25);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .res-info-item strong {
+    display: block;
+    font-size: 0.88rem;
+    color: white;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+  }
+  .res-info-item span { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+
+  /* RIGHT FORM */
+  .res-box-right {
+    padding: 3rem;
+    background: var(--cream);
+  }
+
+  .res-form-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 2px dashed rgba(92,51,23,0.12);
+  }
+
+  .res-form-icon { font-size: 2.5rem; }
+
+  .res-form-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 0.2rem;
+  }
+  .res-form-header p { font-size: 0.85rem; color: #999; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  label {
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--brown-mid);
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  input, select, textarea {
+    padding: 0.8rem 1rem;
+    border: 1.5px solid rgba(92,51,23,0.15);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--brown);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(232,83,26,0.1);
+  }
+  textarea { resize: vertical; min-height: 85px; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 1.1rem;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 0.3rem;
+    box-shadow: 0 6px 20px rgba(232,83,26,0.3);
+  }
+  .submit-btn:hover {
+    background: var(--orange-light);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(232,83,26,0.45);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown);
+    color: white;
+    padding: 3rem 4rem 2rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer-brand .nav-logo { color: white; margin-bottom: 1rem; display: block; }
+  .footer-brand p { font-size: 0.85rem; opacity: 0.6; line-height: 1.7; max-width: 280px; }
+
+  .footer-col h4 { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.5; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { text-decoration: none; color: rgba(255,255,255,0.7); font-size: 0.9rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    background: var(--brown);
+    padding: 1.2rem 4rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-img-wrap { width: 280px; height: 280px; font-size: 6rem; }
+    .stats { flex-wrap: wrap; padding: 2rem 1.5rem; gap: 1.5rem; }
+    .menu-section, .about, .testimonials, .reservation { padding: 4rem 1.5rem; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .res-box-inner { grid-template-columns: 1fr; }
+    .res-divider { display: none; }
+    .res-box-left { padding: 2rem 1.5rem; }
+    .res-box-right { padding: 2rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; padding: 1.2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>TASTY</span> Meals</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#reservation" class="nav-cta">Reserve a Table</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">🔥 Fresh & Flavorful Since 2015</div>
+    <h1 class="hero-title">
+      Food That Makes<br>Every Moment<br><em>Unforgettable</em>
+    </h1>
+    <p class="hero-desc">
+      At TASTY Meals, every dish is crafted with passion, fresh ingredients, and a whole lot of love. Come hungry. Leave happy.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Our Menu</a>
+      <a href="#reservation" class="btn-ghost">Book a Table →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">🍽️</div>
+    <div class="hero-badge">
+      <div>
+        <div class="stars">★★★★★</div>
+        <strong>4.9 / 5</strong>
+        <small>2,400+ Reviews</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">200+</div>
+    <div class="stat-label">Menu Items</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">50K+</div>
+    <div class="stat-label">Happy Customers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10</div>
+    <div class="stat-label">Outlets Nationwide</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">15+</div>
+    <div class="stat-label">Award Winning Chefs</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">9</div>
+    <div class="stat-label">Years of Excellence</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <div class="section-tag">Our Menu</div>
+    <h2 class="section-title">Crafted With Love,<br>Served With Pride</h2>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterMenu('all', this)">All</button>
+    <button class="tab" onclick="filterMenu('starters', this)">Starters</button>
+    <button class="tab" onclick="filterMenu('mains', this)">Main Course</button>
+    <button class="tab" onclick="filterMenu('desserts', this)">Desserts</button>
+    <button class="tab" onclick="filterMenu('drinks', this)">Drinks</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-img">👨‍🍳</div>
+    <div class="about-chip">Fresh ingredients <span>daily</span></div>
+  </div>
+  <div class="about-text">
+    <div class="section-tag">Our Story</div>
+    <h2 class="section-title" style="margin-bottom:1.2rem">Cooking With Heart<br>Since 2015</h2>
+    <p>TASTY Meals was born from a simple belief — that great food has the power to bring people together. Our founders started with a small kitchen, big dreams, and recipes passed down through generations.</p>
+    <p>Today, we serve hundreds of guests daily, each meal made from scratch using locally sourced, seasonal ingredients. From the first bite to the last, we want every moment at TASTY Meals to feel like home.</p>
+    <ul class="feature-list">
+      <li>100% fresh, locally sourced ingredients</li>
+      <li>Handcrafted recipes from around the world</li>
+      <li>Warm, welcoming atmosphere for all occasions</li>
+      <li>Dedicated to sustainability and zero food waste</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header">
+    <div class="section-tag">Guest Reviews</div>
+    <h2 class="section-title">Words From Our<br>Happy Guests</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Absolutely incredible food! The lamb chops were the best I've ever had, and the ambiance was just perfect. Will be back every weekend!"</p>
+      <div class="t-author">
+        <div class="t-avatar">😊</div>
+        <div>
+          <div class="t-name">Sarah M.</div>
+          <div class="t-role">Regular Guest</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"We celebrated our anniversary here and it was magical. The staff was so attentive and the food was out of this world. Highly recommend!"</p>
+      <div class="t-author">
+        <div class="t-avatar">🧑</div>
+        <div>
+          <div class="t-name">James & Priya K.</div>
+          <div class="t-role">Anniversary Dinner</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"From the cheesy garlic bread to the molten lava cake, every single dish was a 10/10. TASTY Meals truly lives up to its name!"</p>
+      <div class="t-author">
+        <div class="t-avatar">👩</div>
+        <div>
+          <div class="t-name">Aisha T.</div>
+          <div class="t-role">Food Blogger</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <div class="section-header">
+    <div class="section-tag">Reserve a Table</div>
+    <h2 class="section-title">Book Your Perfect<br>Dining Experience</h2>
+  </div>
+
+  <!-- BIG ATTENTION-GRABBING BOX -->
+  <div class="res-box">
+
+    <!-- TOP PROMO BANNER -->
+    <div class="res-promo-bar">
+      🎁 &nbsp; <strong>FREE Welcome Drink</strong> &nbsp;with every reservation &nbsp;|&nbsp; Open Daily 11AM – 11PM &nbsp;|&nbsp; 🏪 10 Outlets Nationwide
+    </div>
+
+    <div class="res-box-inner">
+
+      <!-- LEFT PANEL -->
+      <div class="res-box-left">
+        <div class="res-box-icon">🍽️</div>
+        <h3>Reserve Your<br><span>Seat at the Table</span></h3>
+        <p>Whether it's a romantic dinner, family feast, birthday bash or business lunch — TASTY Meals has the perfect table and atmosphere for every occasion. Book now and let us handle the rest!</p>
+
+        <div class="res-info-list">
+          <div class="res-info-item">
+            <div class="res-info-icon">📍</div>
+            <div>
+              <strong>42 Flavor Street, Food District</strong>
+              <span>City Centre — 560001 | Free parking</span>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <div class="res-info-icon">📞</div>
+            <div>
+              <strong>+1 (800) TASTY-01</strong>
+              <span>+91 98765 43210 for instant booking</span>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <div class="res-info-icon">🕐</div>
+            <div>
+              <strong>Mon – Sun: 11:00 AM to 11:00 PM</strong>
+              <span>Last orders at 10:30 PM</span>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <div class="res-info-icon">🏪</div>
+            <div>
+              <strong>10 Outlets Nationwide</strong>
+              <span>Always a TASTY Meals near you</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIVIDER -->
+      <div class="res-divider"></div>
+
+      <!-- RIGHT FORM -->
+      <div class="res-box-right">
+        <div class="res-form-header">
+          <span class="res-form-icon">📅</span>
+          <div>
+            <h4>Make a Reservation</h4>
+            <p>We'll confirm your table in minutes</p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Guests</label>
+            <select>
+              <option>1 Person</option>
+              <option>2 People</option>
+              <option selected>4 People</option>
+              <option>6 People</option>
+              <option>8+ People</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+1 (000) 000-0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Occasion</label>
+          <select>
+            <option value="">Select occasion (optional)</option>
+            <option>🎂 Birthday Celebration</option>
+            <option>💑 Anniversary Dinner</option>
+            <option>💼 Business Lunch</option>
+            <option>👨‍👩‍👧 Family Gathering</option>
+            <option>🌹 Date Night</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea placeholder="Dietary needs, seating preferences, decorations, allergies..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="handleReservation()">
+          🍽️ &nbsp; Confirm My Reservation
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="nav-logo"><span style="color:var(--gold)">TASTY</span> Meals</span>
+    <p>Where every meal is a memory. Come hungry, leave happy — that's the TASTY promise.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#reservation">Reservations</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="#">📍 42 Flavor Street</a></li>
+      <li><a href="#">📞 +1 (800) TASTY-01</a></li>
+      <li><a href="#">✉️ <span class="__cf_email__" data-cfemail="325a575e5e5d72465341464b5f57535e411c515d5f">[email&#160;protected]</span></a></li>
+      <li><a href="#">📸 @tastymeals</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 TASTY Meals. All rights reserved.</span>
+  <span>Made with ❤️ for food lovers</span>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const menuItems = [
+  { id:1, cat:'starters', emoji:'🥗', name:'Garden Fresh Salad', desc:'Crisp greens, cherry tomatoes, cucumber, feta & house vinaigrette.', price:8.99, tag:'Vegetarian' },
+  { id:2, cat:'starters', emoji:'🧄', name:'Cheesy Garlic Bread', desc:'Toasted sourdough, roasted garlic butter, melted mozzarella.', price:6.99, tag:'Bestseller' },
+  { id:3, cat:'starters', emoji:'🍲', name:'Creamy Tomato Soup', desc:'Slow-roasted tomatoes, fresh basil, cream & grilled croutons.', price:7.49, tag:'Popular' },
+  { id:4, cat:'starters', emoji:'🦐', name:'Prawn Cocktail', desc:'Chilled tiger prawns, Marie Rose sauce, iceberg lettuce.', price:12.99, tag:'Seafood' },
+  { id:5, cat:'mains', emoji:'🥩', name:'Grilled Lamb Chops', desc:'Herb-marinated lamb, minted yogurt, roasted root vegetables.', price:24.99, tag:'Chef\'s Special' },
+  { id:6, cat:'mains', emoji:'🍝', name:'Classic Carbonara', desc:'Spaghetti, crispy pancetta, egg yolk, pecorino & black pepper.', price:16.99, tag:'Italian' },
+  { id:7, cat:'mains', emoji:'🍗', name:'Butter Chicken', desc:'Slow-cooked chicken in rich tomato-cream sauce, basmati rice.', price:18.99, tag:'Indian' },
+  { id:8, cat:'mains', emoji:'🐟', name:'Pan-Seared Salmon', desc:'Atlantic salmon, lemon butter caper sauce, seasonal greens.', price:22.99, tag:'Healthy' },
+  { id:9, cat:'desserts', emoji:'🍫', name:'Lava Chocolate Cake', desc:'Warm molten chocolate center, vanilla bean ice cream.', price:9.99, tag:'Must Try' },
+  { id:10, cat:'desserts', emoji:'🍮', name:'Crème Brûlée', desc:'Classic French custard, caramelized sugar top, fresh berries.', price:8.99, tag:'French' },
+  { id:11, cat:'desserts', emoji:'🍓', name:'Strawberry Cheesecake', desc:'Velvety New York style with fresh strawberry compote.', price:9.49, tag:'Fan Favourite' },
+  { id:12, cat:'drinks', emoji:'🍋', name:'Fresh Lemonade', desc:'Cold-pressed lemons, cane sugar, fresh mint, sparkling water.', price:4.99, tag:'Refreshing' },
+  { id:13, cat:'drinks', emoji:'☕', name:'Signature Espresso', desc:'Single origin beans, double shot, micro-foam milk art.', price:3.99, tag:'Coffee' },
+  { id:14, cat:'drinks', emoji:'🥭', name:'Mango Passion Cooler', desc:'Fresh mango, passion fruit, lime, coconut water.', price:5.99, tag:'Tropical' },
+];
+
+function renderMenu(filter) {
+  const grid = document.getElementById('menuGrid');
+  const items = filter === 'all' ? menuItems : menuItems.filter(i => i.cat === filter);
+  grid.innerHTML = items.map(item => `
+    <div class="menu-card">
+      <div class="menu-card-img">${item.emoji}</div>
+      <div class="menu-card-body">
+        <div class="menu-card-tag">${item.tag}</div>
+        <div class="menu-card-name">${item.name}</div>
+        <div class="menu-card-desc">${item.desc}</div>
+        <div class="menu-card-footer">
+          <span class="menu-price">$${item.price.toFixed(2)}</span>
+          <button class="add-btn" onclick="addToCart('${item.name}')">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+
+function addToCart(name) {
+  const btn = event.target;
+  btn.textContent = '✓';
+  btn.style.background = '#22C55E';
+  setTimeout(() => { btn.textContent = '+'; btn.style.background = 'var(--orange)'; },
